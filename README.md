@@ -23,15 +23,22 @@ Netlify, atau GitHub Pages (static site, tanpa pengaturan tambahan).
 | Aksi | Keyboard | HP / tablet |
 |---|---|---|
 | Berjalan | WASD / panah | joystick (sentuh di mana saja) |
+| Tunjukkan jalan | G | tombol **Show way** |
 | Bicara / periksa | E / Spasi | tombol **E** |
 | Lampu UV | F | tombol UV |
 | Buku catatan | N | ikon buku catatan |
 | Papan kasus | B | ikon puzzle |
-| Peta | M | ikon peta |
+| Peta | M | ketuk peta kecil |
 | Handbook grammar | H | ikon buku |
 | Terjemahan Indonesia | T | tombol "Terjemahkan" |
 
 Waktu hanya berjalan saat detektif bergerak, jadi siswa bisa membaca dengan tenang.
+
+Di HP, game bisa dimainkan tegak maupun mendatar. Saat pertama kali bermain muncul panduan
+4 halaman berbahasa Indonesia (bisa dilewati, dan bisa dibuka lagi lewat **Cara main** atau menu jeda).
+
+**Tujuan sekarang** selalu tertulis di bawah HUD ("temui staf", "buka pintu terkunci", "pergi ke
+Lobi" dan seterusnya). Tombol **Show way** menggambar jejak titik di lantai menuju target terdekat.
 
 ## Alur satu kasus
 
@@ -57,8 +64,10 @@ Waktu hanya berjalan saat detektif bergerak, jadi siswa bisa membaca dengan tena
 9. **Kejar-kejaran**: setelah mengaku, pencuri kabur ke pintu darurat. Kejar, tabrak, lalu jawab
    satu soal grammar berbatas waktu untuk memborgolnya. Jawaban salah atau terlambat membuat
    pencuri lolos lagi. Pencuri menjatuhkan rintangan (papan "wet floor", vas pecah, buku).
-10. Isi **laporan kasus** (rumpang grammar), dan lihat hasilnya di halaman depan koran
-   *The Nusantara Times* lengkap dengan bintang, statistik grammar, dan XP.
+10. Isi **laporan kasus** (rumpang grammar, dua versi per kelas, berbeda jika pencuri lolos).
+11. **Layar hasil**: bintang beranimasi, daftar syarat bintang yang tercapai atau belum, topik yang
+   perlu dilatih, lencana baru, tombol kasus berikutnya / ulangi, lalu halaman depan koran
+   *The Nusantara Times* dengan statistik dan XP.
 
 Setiap kasus diacak ulang setiap kali dimainkan (tersangka, petunjuk, posisi saksi, bukti),
 jadi siswa tidak bisa sekadar menghafal jawaban.
@@ -88,6 +97,14 @@ Kesaksian staf juga memakai grammar sesuai kelas, dan kesalahan dicatat per topi
 
 ## Fitur pendukung
 
+- **Practise mistakes**: setiap soal yang salah (tantangan staf, borgol, Training Room, papan
+  informasi, decode petunjuk, laporan kasus) masuk daftar latihan. Soal hilang dari daftar setelah
+  dijawab benar dua kali berturut-turut. Tidak memengaruhi bintang.
+- **Penjelasan jawaban salah** dalam bahasa Indonesia, termasuk untuk barang bukti, konfrontasi,
+  kotak sekering, dan kode pintu. Urutan pilihan jawaban selalu diacak.
+- **Aksesibilitas**: benar/salah ditandai dengan warna **dan** simbol, fokus keyboard terlihat,
+  pembaca layar membacakan dialog dan umpan balik, zoom cubit tidak dimatikan, dan pengaturan
+  "kurangi gerakan" di perangkat dihormati.
 - **Grammar Handbook**: ringkasan materi setiap topik dalam bahasa Indonesia, rumus,
   contoh kalimat (bisa didengarkan), dan tips.
 - **Training Room**: latihan 10 soal per ronde tanpa kasus, per kelas atau per topik.
@@ -99,7 +116,7 @@ Kesaksian staf juga memakai grammar sesuai kelas, dan kesalahan dicatat per topi
   animasi naik pangkat. XP didapat dari jawaban benar, kasus selesai, bintang, kejar-kejaran,
   dan lencana (Training Room juga memberi XP).
 - **16 lencana** (badge): misalnya *Gotcha!*, *Hot Pursuit*, *Grammar Master*, *Lie Detector*,
-  *Kelas X Graduate*. Bisa dilihat dari tombol 🏅 Badges di layar judul.
+  *Kelas X Graduate*. Bisa dilihat dari tombol Badges di layar judul.
 - **Mochi, kucing museum**: bersembunyi di ruangan gelap (matanya menyala). Jika ditemukan,
   dia memberi +15 detik, mengikuti detektif, dan mengeong di dekat barang bukti.
 - Detak jantung terdengar saat waktu tinggal sedikit, dan kilat menerangi museum.
@@ -119,9 +136,13 @@ js/world.js     peta museum, properti, pencahayaan statis
 js/cases.js     9 kasus, generator tersangka & petunjuk, dokumen, laporan, koran
 js/ui.js        dialog, soal, bukti, teka-teki, papan kasus, hasil
 js/drama.js     XP, pangkat, combo, lencana, cutscene, konfrontasi, kejar-kejaran, kucing Mochi
+js/art.js       gambar SVG buatan sendiri: ikon, barang curian, papan pameran, pangkat, lencana
+js/review.js    daftar latihan kesalahan (Practise mistakes)
+js/coach.js     tujuan sekarang, Show way, panduan pertama, confetti
 js/game.js      game loop, gerakan, kamera, cahaya senter, UV, minimap
 ```
 
 Untuk menambah soal, tambahkan objek baru ke `BANK` di `js/bank.js` dengan `topic` yang sudah
-ada. Jika file JS diubah setelah deploy, naikkan angka `?v=` di `index.html` agar browser
+ada. Untuk soal susun kata, tulis urutan lain yang juga benar di `alt`, dan beri `end: '?'`
+untuk kalimat tanya. Jika file JS diubah setelah deploy, naikkan angka `?v=` di `index.html` agar browser
 memuat versi terbaru.
